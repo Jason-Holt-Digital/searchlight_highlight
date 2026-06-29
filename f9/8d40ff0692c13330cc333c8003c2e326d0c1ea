@@ -1,0 +1,197 @@
+.agents/skills/audit-xcode-security-settings/SKILL.md
+  s_2f16e0e318343c::t_0a411e2e3bc67f 1-217
+.agents/skills/audit-xcode-security-settings/references/additional-settings.md
+  s_2f16e0e318343c::t_7039b902f5775f 1-28
+.agents/skills/audit-xcode-security-settings/references/adoption-strategy.md
+  s_2f16e0e318343c::t_31c1e9181c788c 1-77
+.agents/skills/audit-xcode-security-settings/references/cpp-hardening.md
+  s_2f16e0e318343c::t_b6d315b64da1f8 1-77
+.agents/skills/audit-xcode-security-settings/references/decision-document.md
+  s_2f16e0e318343c::t_071b1875a39d70 1-74
+.agents/skills/audit-xcode-security-settings/references/enhanced-security.md
+  s_2f16e0e318343c::t_7f5ba89b5a5d33 1-77
+.agents/skills/audit-xcode-security-settings/references/hardware-memory-tagging.md
+  s_2f16e0e318343c::t_09e0e1241b0e21 1-59
+.agents/skills/audit-xcode-security-settings/references/pointer-authentication.md
+  s_2f16e0e318343c::t_10e66b7b0c667d 1-84
+.agents/skills/audit-xcode-security-settings/references/reading-build-settings.md
+  s_2f16e0e318343c::t_078f4c41f98311 1-46
+.agents/skills/audit-xcode-security-settings/references/readonly-platform-memory.md
+  s_2f16e0e318343c::t_2592d77e3d13fe 1-51
+.agents/skills/audit-xcode-security-settings/references/runtime-restrictions.md
+  s_2f16e0e318343c::t_9c6fe3116f852f 1-57
+.agents/skills/audit-xcode-security-settings/references/security-compiler-warnings.md
+  s_2f16e0e318343c::t_b5c5ba4da89927 1-78
+.agents/skills/audit-xcode-security-settings/references/settings-and-entitlements-catalog.md
+  s_2f16e0e318343c::t_252b298f92cd91 1-117
+.agents/skills/audit-xcode-security-settings/references/stack-zero-init.md
+  s_2f16e0e318343c::t_5cb64b297db6f7 1-47
+.agents/skills/audit-xcode-security-settings/references/typed-allocators.md
+  s_2f16e0e318343c::t_c6cc9a71c9bc98 1-53
+.agents/skills/audit-xcode-security-settings/scripts/filter_build_settings.py
+  s_2f16e0e318343c::t_a00ad21fc495dd 1-68
+.agents/skills/autofix/SKILL.md
+  s_2f16e0e318343c::t_3fd6f00a401b56 1-339
+.agents/skills/autofix/github.md
+  s_2f16e0e318343c::t_cfc8c96bc84f79 1-145
+.agents/skills/c-bounds-safety/SKILL.md
+  s_2f16e0e318343c::t_be009011ff2c99 1-31
+.agents/skills/c-bounds-safety/references/adoption-strategies.md
+  s_2f16e0e318343c::t_7c2a553a3e14a2 1-524
+.agents/skills/c-bounds-safety/references/build-settings.md
+  s_2f16e0e318343c::t_565f94f53000a5 1-43
+.agents/skills/c-bounds-safety/references/common-patterns-and-pitfalls.md
+  s_2f16e0e318343c::t_7b32294502f6e5 1-624
+.agents/skills/c-bounds-safety/references/language-overview.md
+  s_2f16e0e318343c::t_dde7dc83804f50 1-736
+.agents/skills/c-bounds-safety/references/runtime-debugging.md
+  s_2f16e0e318343c::t_67e57c194c0ae7 1-261
+.agents/skills/code-review/SKILL.md
+  s_2f16e0e318343c::t_600386acef55b2 1-158
+.agents/skills/codebase-design/DEEPENING.md
+  s_2f16e0e318343c::t_73e8524bbfb6fc 1-37
+.agents/skills/codebase-design/DESIGN-IT-TWICE.md
+  s_2f16e0e318343c::t_9eaad586b1ae0f 1-44
+.agents/skills/codebase-design/SKILL.md
+  s_2f16e0e318343c::t_51c01678ac2f54 1-114
+.agents/skills/device-interaction/SKILL.md
+  s_2f16e0e318343c::t_3b4c14fd2c4b74 1-133
+.agents/skills/diagnosing-bugs/SKILL.md
+  s_2f16e0e318343c::t_6d6e65a5c97683 1-134
+.agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
+  s_2f16e0e318343c::t_6af0c33cab8335 1-41
+.agents/skills/domain-modeling/ADR-FORMAT.md
+  s_2f16e0e318343c::t_71e3241518458d 1-47
+.agents/skills/domain-modeling/CONTEXT-FORMAT.md
+  s_2f16e0e318343c::t_ad73013c907ce0 1-60
+.agents/skills/domain-modeling/SKILL.md
+  s_2f16e0e318343c::t_faf2711b00d850 1-74
+.agents/skills/git-guardrails-claude-code/SKILL.md
+  s_2f16e0e318343c::t_378b37c6d2380e 1-95
+.agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh
+  s_2f16e0e318343c::t_a4da6033386bb7 1-25
+.agents/skills/implement/SKILL.md
+  s_2f16e0e318343c::t_d2923f79a117f6 1-15
+.agents/skills/improve-codebase-architecture/HTML-REPORT.md
+  s_2f16e0e318343c::t_234314fd048394 1-123
+.agents/skills/improve-codebase-architecture/SKILL.md
+  s_2f16e0e318343c::t_3b890c9db57e11 1-66
+.agents/skills/migrate-to-shoehorn/SKILL.md
+  s_2f16e0e318343c::t_8f24482bf81a82 1-118
+.agents/skills/prototype/LOGIC.md
+  s_2f16e0e318343c::t_9acb047293e469 1-79
+.agents/skills/prototype/SKILL.md
+  s_2f16e0e318343c::t_b39a1c25e9aa85 1-31
+.agents/skills/prototype/UI.md
+  s_2f16e0e318343c::t_0cd971e540138a 1-112
+.agents/skills/qa/SKILL.md
+  s_2f16e0e318343c::t_fc04650a88ab66 1-130
+.agents/skills/request-refactor-plan/SKILL.md
+  s_2f16e0e318343c::t_1080a0f335e81a 1-68
+.agents/skills/resolving-merge-conflicts/SKILL.md
+  s_2f16e0e318343c::t_1ac82dda18823e 1-14
+.agents/skills/review/SKILL.md
+  s_2f16e0e318343c::t_314c25613a489c 1-69
+.agents/skills/setup-matt-pocock-skills/SKILL.md
+  s_2f16e0e318343c::t_436c502d694077 1-127
+.agents/skills/setup-matt-pocock-skills/domain.md
+  s_2f16e0e318343c::t_d6abf9e7fda9d9 1-51
+.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md
+  s_2f16e0e318343c::t_126d8be8f42ad6 1-34
+.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
+  s_2f16e0e318343c::t_435cbd9983e9ac 1-35
+.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md
+  s_2f16e0e318343c::t_e6c1d7ef5471b7 1-19
+.agents/skills/setup-matt-pocock-skills/triage-labels.md
+  s_2f16e0e318343c::t_2514bbda875f63 1-15
+.agents/skills/setup-pre-commit/SKILL.md
+  s_2f16e0e318343c::t_915322574a7d6d 1-91
+.agents/skills/swiftui-specialist/SKILL.md
+  s_2f16e0e318343c::t_9e450c43e154aa 1-20
+.agents/skills/swiftui-specialist/references/animations.md
+  s_2f16e0e318343c::t_7496a3202ecf80 1-83
+.agents/skills/swiftui-specialist/references/dataflow.md
+  s_2f16e0e318343c::t_e0f16618023258 1-756
+.agents/skills/swiftui-specialist/references/environment.md
+  s_2f16e0e318343c::t_1621a6e2545548 1-938
+.agents/skills/swiftui-specialist/references/foreach.md
+  s_2f16e0e318343c::t_205373f6da95bb 1-463
+.agents/skills/swiftui-specialist/references/localization.md
+  s_2f16e0e318343c::t_c1faf2d27adedd 1-265
+.agents/skills/swiftui-specialist/references/modifiers.md
+  s_2f16e0e318343c::t_4ec25b7d42c50f 1-35
+.agents/skills/swiftui-specialist/references/soft-deprecated-apis.md
+  s_2f16e0e318343c::t_5a78154a91bfcc 1-352
+.agents/skills/swiftui-specialist/references/soft-deprecation.md
+  s_2f16e0e318343c::t_5af2fa4a66bce0 1-46
+.agents/skills/swiftui-specialist/references/structure.md
+  s_2f16e0e318343c::t_02975c190ec8bc 1-310
+.agents/skills/swiftui-whats-new-27/SKILL.md
+  s_2f16e0e318343c::t_224c8b0a3171ec 1-23
+.agents/skills/swiftui-whats-new-27/references/async-image.md
+  s_2f16e0e318343c::t_86bd6e9284af94 1-68
+.agents/skills/swiftui-whats-new-27/references/content-builder.md
+  s_2f16e0e318343c::t_4486fdcb510c01 1-404
+.agents/skills/swiftui-whats-new-27/references/deprecations.md
+  s_2f16e0e318343c::t_64b84e18293077 1-45
+.agents/skills/swiftui-whats-new-27/references/document-based-apps.md
+  s_2f16e0e318343c::t_4fa37b9632eb99 1-530
+.agents/skills/swiftui-whats-new-27/references/item-binding.md
+  s_2f16e0e318343c::t_9a5be81acb8cfc 1-99
+.agents/skills/swiftui-whats-new-27/references/reorderable.md
+  s_2f16e0e318343c::t_9adcb6b123fb51 1-189
+.agents/skills/swiftui-whats-new-27/references/state-macro.md
+  s_2f16e0e318343c::t_4c30e69536825a 1-87
+.agents/skills/swiftui-whats-new-27/references/swipe-actions.md
+  s_2f16e0e318343c::t_affa1f766d5c6c 1-65
+.agents/skills/swiftui-whats-new-27/references/toolbar.md
+  s_2f16e0e318343c::t_509c483fbd47f4 1-145
+.agents/skills/tdd/SKILL.md
+  s_2f16e0e318343c::t_f7408a5c31088a 1-108
+.agents/skills/tdd/mocking.md
+  s_2f16e0e318343c::t_8c0f04be3020cb 1-59
+.agents/skills/tdd/refactoring.md
+  s_2f16e0e318343c::t_d2de49b17a9f71 1-10
+.agents/skills/tdd/tests.md
+  s_2f16e0e318343c::t_bdc2376a9df0b2 1-61
+.agents/skills/test-modernizer/SKILL.md
+  s_2f16e0e318343c::t_168faf28d63e87 1-246
+.agents/skills/to-issues/SKILL.md
+  s_2f16e0e318343c::t_77b7edd5de4b68 1-84
+.agents/skills/to-prd/SKILL.md
+  s_2f16e0e318343c::t_60b2d7c61c3a73 1-75
+.agents/skills/triage/AGENT-BRIEF.md
+  s_2f16e0e318343c::t_ffc97a619498c9 1-207
+.agents/skills/triage/OUT-OF-SCOPE.md
+  s_2f16e0e318343c::t_a686f2c2f26bdd 1-105
+.agents/skills/triage/SKILL.md
+  s_2f16e0e318343c::t_945537664ae1ab 1-112
+.agents/skills/ubiquitous-language/SKILL.md
+  s_2f16e0e318343c::t_7be460ac7a6ae3 1-93
+.agents/skills/uikit-app-modernization/SKILL.md
+  s_2f16e0e318343c::t_75270f69f04d4c 1-126
+.agents/skills/uikit-app-modernization/references/orientation-task.md
+  s_2f16e0e318343c::t_546c7c59e8bdc4 1-99
+.agents/skills/uikit-app-modernization/references/safe-area-task.md
+  s_2f16e0e318343c::t_8694c3f36c1ecf 1-87
+.agents/skills/uikit-app-modernization/references/scene-lifecycle-task.md
+  s_2f16e0e318343c::t_c82edc06ff39d4 1-215
+.agents/skills/uikit-app-modernization/references/uiscreen-task.md
+  s_2f16e0e318343c::t_3f58841e4fb008 1-631
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "f98d40ff0692c13330cc333c8003c2e326d0c1ea",
+  "prompts": {},
+  "sessions": {
+    "s_2f16e0e318343c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f1210-c2ff-7ab2-af9f-692b82c013b5",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Jason Holt <jason@jasonholtdigital.com>"
+    }
+  }
+}
