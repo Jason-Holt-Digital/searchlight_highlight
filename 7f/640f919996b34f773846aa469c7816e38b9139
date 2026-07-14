@@ -1,0 +1,45 @@
+.agents/skills/simplify-code-isomorphically/SKILL.md
+  s_21898373643195::t_4b8e9bfbc98b08 1-222
+.agents/skills/simplify-code-isomorphically/agents/openai.yaml
+  s_21898373643195::t_f8791921d94ce2 1-9
+.agents/skills/simplify-code-isomorphically/assets/refactor-pencil-small.svg
+  s_21898373643195::t_dac76e07d75e7b 1-3
+.agents/skills/simplify-code-isomorphically/references/de-effect.md
+  s_21898373643195::t_ca79d0670817f9 1-168
+.agents/skills/simplify-code-isomorphically/references/de-layer.md
+  s_21898373643195::t_b140400db9297c 1-116
+.agents/skills/simplify-code-isomorphically/references/de-prop.md
+  s_21898373643195::t_2a9bd12ac7fe38 1-404
+.agents/skills/simplify-code-isomorphically/references/de-render.md
+  s_21898373643195::t_637fcb39dac0f4 1-118
+.agents/skills/simplify-code-isomorphically/references/de-repeat.md
+  s_21898373643195::t_14a2a61be09328 1-372
+.agents/skills/simplify-code-isomorphically/references/de-selector.md
+  s_21898373643195::t_ca5147f489a3fd 1-124
+.agents/skills/simplify-code-isomorphically/references/de-slop-and-de-smell.md
+  s_21898373643195::t_dff803020f8e5a 1-347
+.agents/skills/simplify-code-isomorphically/references/de-state.md
+  s_21898373643195::t_61a183c305b83d 1-120
+.agents/skills/simplify-code-isomorphically/references/de-type.md
+  s_21898373643195::t_75d9c35c6eecc7 1-132
+.agents/skills/simplify-code-isomorphically/references/guidance-examples.md
+  s_21898373643195::t_4f5b72f95278fc 1-455
+.agents/skills/simplify-code-isomorphically/scripts/smell_scan.py
+  s_21898373643195::t_4a6211c2c7e49e 1-452
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.13",
+  "base_commit_sha": "7f640f919996b34f773846aa469c7816e38b9139",
+  "prompts": {},
+  "sessions": {
+    "s_21898373643195": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4c72-0f0f-7f92-818d-a03bb95323cb",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jason Holt <jason@jasonholtdigital.com>"
+    }
+  }
+}
