@@ -31,7 +31,6 @@ void main() {
     });
 
     tearDown(() async {
-      await db.dispose();
       if (tempDir.existsSync()) {
         await tempDir.delete(recursive: true);
       }

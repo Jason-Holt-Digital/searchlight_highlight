@@ -20,6 +20,4 @@ final class LoadedValidationSource {
   final List<ValidationIssue> issues;
 
   int get indexedCount => records.length;
-
-  Future<void> dispose() => db.dispose();
 }

@@ -64,7 +64,6 @@ final class Highlight {
     : _options = options;
 
   final HighlightOptions _options;
-  List<(int, int)> _ranges = const [];
   List<Position> _positions = <Position>[];
   String _html = '';
   String _originalText = '';
@@ -75,43 +74,52 @@ final class Highlight {
     return _render(
       source,
       query.isEmpty || source.isEmpty
-          ? const <(int, int)>[]
+          ? const []
           : _options.strategy == highlightStrategy.QUERY_MATCH
-          ? [
-              for (final r in Query.parse(query).ranges(source))
-                (r.start, r.end),
-            ]
+          ? Query.parse(query).ranges(source)
           : _regexRanges(source, query),
     );
   }
 
   /// Highlights [ranges] of [text], such as a Searchlight
   /// `SearchHit.matches` entry. Each range's `end` is exclusive; ranges
-  /// may be unsorted and may overlap.
+  /// may be unsorted and may overlap, and empty ranges are skipped.
+  ///
+  /// Throws [RangeError], leaving the previous result in place, when a
+  /// range does not fit [text] or ends before it starts.
   Highlight highlightRanges(String text, List<({int start, int end})> ranges) {
-    return _render(text, _merged([for (final r in ranges) (r.start, r.end)]));
+    for (final r in ranges) {
+      RangeError.checkValidRange(r.start, r.end, text.length);
+    }
+    return _render(
+      text,
+      _merged([
+        for (final r in ranges)
+          if (r.end > r.start) r,
+      ]),
+    );
   }
 
-  Highlight _render(String text, List<(int, int)> ranges) {
-    _originalText = text;
+  // [ranges] are sorted, non-overlapping and inside [text].
+  Highlight _render(String text, List<({int start, int end})> ranges) {
     final positions = <Position>[];
     final highlightedParts = <String>[];
 
     var lastEnd = 0;
-    for (final (start, end) in ranges) {
+    for (final (:start, :end) in ranges) {
       positions.add(Position(start: start, end: end - 1));
-      highlightedParts.add(_originalText.substring(lastEnd, start));
+      highlightedParts.add(text.substring(lastEnd, start));
       highlightedParts.add(
         '<${_options.HTMLTag} class="${_options.CSSClass}">'
-        '${_originalText.substring(start, end)}'
+        '${text.substring(start, end)}'
         '</${_options.HTMLTag}>',
       );
       lastEnd = end;
     }
 
-    highlightedParts.add(_originalText.substring(lastEnd));
+    highlightedParts.add(text.substring(lastEnd));
 
-    _ranges = ranges;
+    _originalText = text;
     _positions = positions;
     _html = highlightedParts.join();
     return this;
@@ -139,9 +147,12 @@ final class Highlight {
     // word cut at its edge stays marked as far as it shows.
     final shift = before.length - start;
     return _render(trimmedContent, [
-      for (final (s, e) in _ranges)
-        if (s < end && e > start)
-          (math.max(s, start) + shift, math.min(e, end) + shift),
+      for (final p in _positions)
+        if (p.start < end && p.end + 1 > start)
+          (
+            start: math.max(p.start, start) + shift,
+            end: math.min(p.end + 1, end) + shift,
+          ),
     ])._html;
   }
 
@@ -149,7 +160,7 @@ final class Highlight {
 
   String get HTML => _html;
 
-  List<(int, int)> _regexRanges(String text, String searchTerm) {
+  List<({int start, int end})> _regexRanges(String text, String searchTerm) {
     final normalizedSearchTerms = _escapeRegExp(
       _options.caseSensitive ? searchTerm : searchTerm.toLowerCase(),
     ).trim().split(RegExp(r'\s+')).join('|');
@@ -160,7 +171,7 @@ final class Highlight {
 
     return [
       for (final match in _buildRegex(normalizedSearchTerms).allMatches(text))
-        (match.start, match.end),
+        (start: match.start, end: match.end),
     ];
   }
 
@@ -193,14 +204,17 @@ final class Highlight {
 }
 
 // Sorted, with overlapping ranges merged; ranges that only touch stay apart.
-List<(int, int)> _merged(List<(int, int)> ranges) {
-  ranges.sort((a, b) => a.$1.compareTo(b.$1));
-  final merged = <(int, int)>[];
-  for (final (start, end) in ranges) {
-    if (merged.isNotEmpty && start < merged.last.$2) {
-      merged.last = (merged.last.$1, math.max(merged.last.$2, end));
+List<({int start, int end})> _merged(List<({int start, int end})> ranges) {
+  final sorted = [...ranges]..sort((a, b) => a.start.compareTo(b.start));
+  final merged = <({int start, int end})>[];
+  for (final r in sorted) {
+    if (merged.isNotEmpty && r.start < merged.last.end) {
+      merged.last = (
+        start: merged.last.start,
+        end: math.max(merged.last.end, r.end),
+      );
     } else {
-      merged.add((start, end));
+      merged.add(r);
     }
   }
   return merged;

@@ -53,4 +53,58 @@ void main() {
   test('no ranges leave the text unmarked', () {
     expect(Highlight().highlightRanges(text, const []).HTML, text);
   });
+
+  test('keeps touching ranges apart', () {
+    final result = Highlight().highlightRanges(text, const [
+      (start: 4, end: 9),
+      (start: 9, end: 15),
+    ]);
+    expect(result.positions, const [
+      Position(start: 4, end: 8),
+      Position(start: 9, end: 14),
+    ]);
+  });
+
+  test('skips empty ranges', () {
+    final result = Highlight().highlightRanges(text, const [
+      (start: 4, end: 4),
+      (start: 4, end: 9),
+    ]);
+    expect(result.positions, const [Position(start: 4, end: 8)]);
+  });
+
+  test('refuses a range outside the text and keeps the last result', () {
+    final highlighter = Highlight()
+      ..highlightRanges(text, const [(start: 16, end: 19)]);
+    for (final bad in const [
+      (start: 8, end: 4),
+      (start: -1, end: 2),
+      (start: 40, end: 99),
+    ]) {
+      expect(
+        () => highlighter.highlightRanges('short', [bad]),
+        throwsRangeError,
+      );
+    }
+    expect(highlighter.positions, const [Position(start: 16, end: 18)]);
+    expect(highlighter.trim(10), contains('<mark class="orama-highlight">fox'));
+  });
+
+  test('an empty list clears the previous result', () {
+    final highlighter = Highlight()
+      ..highlightRanges(text, const [(start: 16, end: 19)]);
+    expect(
+      identical(highlighter.highlightRanges(text, const []), highlighter),
+      isTrue,
+    );
+    expect(highlighter.positions, isEmpty);
+  });
+
+  test('trim marks the visible part of a word highlight found', () {
+    final highlighter = Highlight()..highlight(text, 'brown fox');
+    expect(
+      highlighter.trim(6, false),
+      'ck <mark class="orama-highlight">bro</mark>',
+    );
+  });
 }
