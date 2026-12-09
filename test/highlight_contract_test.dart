@@ -10,7 +10,7 @@ void main() {
       expect(identical(returned, highlighter), isTrue);
     });
 
-    test('highlights partial matches into HTML', () {
+    test('highlights matches into HTML', () {
       const text = 'The quick brown fox jumps over the lazy dog';
       const searchTerm = 'fox';
       const expected =
@@ -185,7 +185,9 @@ void main() {
       const expected =
           '<mark class="orama-highlight">C++</mark> is a hell of a language';
 
-      final highlighter = Highlight();
+      final highlighter = Highlight(
+        HighlightOptions(strategy: highlightStrategy.PARTIAL_MATCH),
+      );
 
       expect(highlighter.highlight(text, 'C++').HTML, equals(expected));
     });

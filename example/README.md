@@ -32,8 +32,6 @@ This split mirrors the upstream package boundaries:
 
 Current example-app constraints:
 
-- the parsedoc integration currently depends on `searchlight_parsedoc` from
-  GitHub `main`
 - live folder indexing in this app is desktop-only
 
 ## Run The App
@@ -61,7 +59,7 @@ Confirm the four output cards:
 
 Also:
 
-- try the three strategy modes; depending on the current sample/query pair,
+- try the four strategy modes; depending on the current sample/query pair,
   some modes may render the same output
 - toggle case sensitivity and verify matching changes
 

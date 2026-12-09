@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- `highlightStrategy.QUERY_MATCH` (`'queryMatch'`) highlights the words a
+  `searchlight` 0.3.0 `Query` matches: whole words, the last word also as a
+  prefix unless it is quoted, and quoted or hyphenated words only where they appear
+  together and in order. Words split and case folds the way Searchlight's
+  `Tokenizer` does (`d12+` highlights `d12`). Stemming, diacritic folding,
+  and stop words are not applied; use `SearchHit.matches` when you need the
+  exact ranges search found.
+
+### Changed
+
+- **Breaking:** `HighlightOptions.strategy` now defaults to
+  `highlightStrategy.QUERY_MATCH` instead of `PARTIAL_MATCH`, so default
+  highlighting agrees with `searchlight` 0.3.0 search: `dark` no longer
+  highlights inside `Shadowdark`, and `stai` highlights `stair` while
+  `tair` does not. Pass `strategy: highlightStrategy.PARTIAL_MATCH` to keep
+  substring highlighting.
+- The example app uses `searchlight` and `searchlight_parsedoc` `^0.3.0`.
+
 ## [0.2.3] - 2026-04-04
 
 ### Changed
