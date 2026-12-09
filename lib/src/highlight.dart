@@ -12,10 +12,10 @@ final class _HighlightStrategyValues {
   String get PARTIAL_MATCH_FULL_WORD => 'partialMatchFullWord';
 
   /// Highlights the words a Searchlight `Query` matches: whole words, the
-  /// last unquoted word also as a prefix, and quoted or hyphenated words only
-  /// where they appear together and in order. Words are split, and case is
-  /// folded, the way Searchlight's `Tokenizer` does it. Stemming, diacritic
-  /// folding, and stop words are not applied.
+  /// last word also as a prefix unless it is quoted, and quoted or hyphenated
+  /// words only where they appear together and in order. Words are split, and
+  /// case is folded, the way Searchlight's `Tokenizer` does it. Stemming,
+  /// diacritic folding, and stop words are not applied.
   String get QUERY_MATCH => 'queryMatch';
 }
 
@@ -180,7 +180,7 @@ final class Highlight {
       (termsAt[word.position] ??= []).add(word);
     }
 
-    final ranges = <(int, int)>[];
+    final ranges = <(int, int)>{};
     for (final clause in _clauses(_searchTerm)) {
       final first = clause.words.first.position;
       final last = clause.words.length - 1;
@@ -203,7 +203,7 @@ final class Highlight {
         if (all) ranges.addAll([for (final w in found) (w.start, w.end)]);
       }
     }
-    return _merged(ranges);
+    return _merged(ranges.toList());
   }
 
   List<({List<_Word> words, bool prefix})> _clauses(String input) {

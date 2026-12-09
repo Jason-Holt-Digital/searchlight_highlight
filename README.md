@@ -93,14 +93,16 @@ Three contracts to know up front:
   `positions` and `HTML`. When `trim()` shortens matched text, it re-highlights
   the excerpt and mutates `positions` and `HTML` in place.
 - **`HTML` is not escaped.** `HTML` wraps slices of your raw input verbatim in
-  `<mark class="...">...</mark>`. Escape or sanitize untrusted text before
-  rendering it as HTML, or render from `positions`.
+  `<mark class="...">...</mark>`. For untrusted text, build markup from
+  `positions` and escape each slice, or sanitize `HTML` with a tag allowlist.
+  Do not escape the text before highlighting: a query like `amp` would then
+  match inside `&amp;`.
 
 ## Matching Strategies (`highlightStrategy`)
 
 | Constant | String value | Matching rule |
 | --- | --- | --- |
-| `highlightStrategy.QUERY_MATCH` (default) | `'queryMatch'` | Mirrors `searchlight` `0.3.0` `Query` clauses: whole words, last unquoted word as prefix, quoted and hyphenated phrases |
+| `highlightStrategy.QUERY_MATCH` (default) | `'queryMatch'` | Mirrors `searchlight` `0.3.0` `Query` clauses: whole words, last word as prefix unless quoted, quoted and hyphenated phrases |
 | `highlightStrategy.PARTIAL_MATCH` | `'partialMatch'` | Substring match for any whitespace-separated term (`RegExp`) |
 | `highlightStrategy.WHOLE_WORD_MATCH` | `'wholeWordMatch'` | ASCII `\b` boundary match (`RegExp`) |
 | `highlightStrategy.PARTIAL_MATCH_FULL_WORD` | `'partialMatchFullWord'` | Full non-whitespace word containing any whitespace-separated term (`RegExp`) |
@@ -112,9 +114,10 @@ Three contracts to know up front:
 
 - **Whole words by default.** `dark` highlights `dark` in
   `Shadowdark keeps the dark at bay` and leaves `Shadowdark` untouched.
-- **Prefix on the last unquoted clause only.** `stai` highlights `stair`, while
-  `tair` matches nothing. `quick fo` highlights `quick` and `fox`, `qui fox`
-  highlights `fox` only, and `brown "fo"` highlights `brown` only.
+- **Prefix on the last clause only, and only when it is unquoted.** `stai`
+  highlights `stair`, while `tair` matches nothing. `quick fo` highlights
+  `quick` and `fox`, `qui fox` highlights `fox` only, and `brown "fo"`
+  highlights `brown` only.
 - **Quoted phrases require adjacency and order.** Straight (`"..."`) and curly
   (`“...”`) quotes form a phrase with prefix matching disabled (an unclosed
   quote runs to the end of the query). Each matched word gets its own
@@ -314,8 +317,10 @@ highlighted excerpt:
 `HTML` interpolates `text`, `HTMLTag`, and `CSSClass` directly into
 `<$HTMLTag class="$CSSClass">...</$HTMLTag>` without escaping or sanitizing
 HTML characters. If you pass `HTML` to a browser, WebView, or HTML widget
-(works with renderers like `flutter_html`), escape or sanitize untrusted input
-first, or render from `positions` instead.
+(works with renderers like `flutter_html`), sanitize it with a tag allowlist,
+or build markup from `positions` and escape each slice. Escaping the text
+before highlighting does not work: matches can land inside entities such as
+`&amp;`.
 
 ## Integration Patterns
 

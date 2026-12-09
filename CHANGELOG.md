@@ -9,8 +9,8 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - `highlightStrategy.QUERY_MATCH` (`'queryMatch'`) highlights the words a
-  `searchlight` 0.3.0 `Query` matches: whole words, the last unquoted word
-  also as a prefix, and quoted or hyphenated words only where they appear
+  `searchlight` 0.3.0 `Query` matches: whole words, the last word also as a
+  prefix unless it is quoted, and quoted or hyphenated words only where they appear
   together and in order. Words split and case folds the way Searchlight's
   `Tokenizer` does (`d12+` highlights `d12`). Stemming, diacritic folding,
   and stop words are not applied; use `SearchHit.matches` when you need the
