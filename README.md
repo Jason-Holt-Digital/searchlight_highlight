@@ -36,7 +36,7 @@ symbols (`Highlight`, `HighlightOptions`, `HighlightStrategy`,
 
 ## Installation
 
-Requires Dart `^3.11.4`. Depends on `searchlight` `^0.4.0`.
+Requires Dart `^3.14.0`. Depends on `searchlight` `^0.4.0`.
 
 ```bash
 dart pub add 'searchlight_highlight@^0.4.0'

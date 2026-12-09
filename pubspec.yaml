@@ -1,6 +1,6 @@
 name: searchlight_highlight
 description: Highlighting helpers for the Searchlight package ecosystem.
-version: 0.4.0
+version: 0.4.1
 homepage: https://github.com/Jason-Holt-Digital/searchlight_highlight
 repository: https://github.com/Jason-Holt-Digital/searchlight_highlight
 issue_tracker: https://github.com/Jason-Holt-Digital/searchlight_highlight/issues
@@ -12,7 +12,7 @@ topics:
   - snippets
 
 environment:
-  sdk: ^3.11.4
+  sdk: ^3.14.0
 
 dependencies:
   searchlight: ^0.4.0

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-09
+
+### Changed
+
+- Requires Dart `^3.14.0` (was `^3.11.4`).
+- Every public API element has a doc comment, and the
+  `public_member_api_docs` lint keeps it that way.
+- The example app imports `package:material_ui` instead of the deprecated
+  `package:flutter/material.dart`.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added

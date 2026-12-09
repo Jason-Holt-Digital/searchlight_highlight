@@ -52,9 +52,8 @@ void main() {
 
   test('folds case, and caseSensitive does not apply', () {
     expect(highlighted('Dark Shadow', 'dark'), ['Dark']);
-    final sensitive = Highlight(
-      const HighlightOptions(caseSensitive: true),
-    ).highlight('Dark Shadow', 'dark');
+    final sensitive = Highlight(const HighlightOptions(caseSensitive: true))
+        .highlight('Dark Shadow', 'dark');
     expect(sensitive.positions, const [Position(start: 0, end: 3)]);
   });
 

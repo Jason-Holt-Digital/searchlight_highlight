@@ -36,16 +36,14 @@ final class _IoFolderSourceLoader implements FolderSourceLoader {
     final db = Searchlight.create(
       schema: Schema({
         for (final entry in defaultHtmlSchema.entries)
-          entry.key: TypedField(
-            switch (entry.value) {
-              'string' => SchemaType.string,
-              _ => throw ArgumentError.value(
-                  entry.value,
-                  'entry.value',
-                  'Unsupported schema type in defaultHtmlSchema.',
-                ),
-            },
-          ),
+          entry.key: TypedField(switch (entry.value) {
+            'string' => SchemaType.string,
+            _ => throw ArgumentError.value(
+              entry.value,
+              'entry.value',
+              'Unsupported schema type in defaultHtmlSchema.',
+            ),
+          }),
       }),
     );
 
