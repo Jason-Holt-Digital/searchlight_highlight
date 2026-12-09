@@ -8,11 +8,8 @@ final class _HighlightStrategyValues {
   const _HighlightStrategyValues();
 
   /// Highlights each whitespace-separated term where it stands between
-  /// ASCII word boundaries (`\b`).
-  ///
-  /// The boundaries wrap the joined terms (`\ba|b\b`), so with several
-  /// terms only the first is anchored on the left and only the last on the
-  /// right. Letters outside ASCII do not count as word characters.
+  /// ASCII word boundaries (`\b`). Letters outside ASCII do not count as
+  /// word characters.
   String get WHOLE_WORD_MATCH => 'wholeWordMatch';
 
   /// Highlights every occurrence of each whitespace-separated term, inside
@@ -210,16 +207,17 @@ final class Highlight {
   /// replaces [positions] and [HTML] with the excerpt's.
   ///
   /// When there are [positions] and the text fits in [trimLength], returns
-  /// [HTML] unchanged. When there are no [positions], returns the first [trimLength] code units of
-  /// [HTML], followed by `...` when [ellipsis] is true, even if nothing was
-  /// cut. Neither case changes the stored result.
+  /// [HTML] unchanged. When there are no [positions], returns the first
+  /// [trimLength] code units of [HTML], followed by `...` when [ellipsis]
+  /// is true and the text was cut. Neither case changes the stored result.
   ///
   /// Cuts fall on code-unit offsets, not word boundaries. Throws a
   /// [RangeError] when [trimLength] is negative.
   String trim(int trimLength, [bool ellipsis = true]) {
     if (_positions.isEmpty) {
       final end = math.min(trimLength, _html.length);
-      return '${_html.substring(0, end)}${ellipsis ? '...' : ''}';
+      return '${_html.substring(0, end)}'
+          '${end < _html.length && ellipsis ? '...' : ''}';
     }
 
     if (_originalText.length <= trimLength) {
@@ -275,7 +273,7 @@ final class Highlight {
     final strategy = _options.strategy;
     if (strategy == highlightStrategy.WHOLE_WORD_MATCH) {
       return RegExp(
-        '\\b$searchTerms\\b',
+        '\\b(?:$searchTerms)\\b',
         caseSensitive: _options.caseSensitive,
       );
     }
