@@ -36,6 +36,10 @@ class HighlightValidationApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0E6B52)),
         useMaterial3: true,
       ),
+      // flutter_markdown_plus and flutter_html still read their theme and
+      // localizations from package:flutter/material.dart.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       home: HighlightValidationScreen(
         folderSourceLoader: folderSourceLoader ?? createFolderSourceLoader(),
         supportsDesktopFolderSource:
