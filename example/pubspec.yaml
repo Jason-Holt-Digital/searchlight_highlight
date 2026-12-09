@@ -4,7 +4,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.4
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
@@ -17,6 +17,7 @@ dependencies:
     path: ..
   searchlight_parsedoc: ^0.4.0
   flutter_html: ^3.0.0
+  material_ui: ^1.13.0
 
 # flutter_html 3.0.0 calls html's internal query_selector `matches`, which
 # html 0.15.7 removed.

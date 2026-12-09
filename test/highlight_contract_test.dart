@@ -105,6 +105,19 @@ void main() {
       expect(highlighter.highlight(text, searchTerm).HTML, equals(expected));
     });
 
+    test('whole word strategy anchors every term at both ends', () {
+      const text = 'foxes fox breathe the';
+      const expected =
+          'foxes <mark class="orama-highlight">fox</mark> breathe '
+          '<mark class="orama-highlight">the</mark>';
+
+      final highlighter = Highlight(
+        HighlightOptions(strategy: highlightStrategy.WHOLE_WORD_MATCH),
+      );
+
+      expect(highlighter.highlight(text, 'fox the').HTML, equals(expected));
+    });
+
     test('supports partial match full word strategy', () {
       const text = 'The quick brown fox jumps over the lazy dog';
       const searchTerm = 'fo umps ve';
@@ -179,6 +192,13 @@ void main() {
         highlighter.highlight(text, 'fox').trim(10, false),
         equals('The quick '),
       );
+    });
+
+    test('adds no ellipsis to no-match content that fits', () {
+      final highlighter = Highlight()..highlight('Short text', 'fox');
+
+      expect(highlighter.trim(10), equals('Short text'));
+      expect(highlighter.trim(20), equals('Short text'));
     });
   });
 

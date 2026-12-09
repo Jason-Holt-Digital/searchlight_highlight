@@ -1,6 +1,6 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:searchlight_highlight/searchlight_highlight.dart';
@@ -36,6 +36,10 @@ class HighlightValidationApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0E6B52)),
         useMaterial3: true,
       ),
+      // flutter_markdown_plus and flutter_html still read their theme and
+      // localizations from package:flutter/material.dart.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       home: HighlightValidationScreen(
         folderSourceLoader: folderSourceLoader ?? createFolderSourceLoader(),
         supportsDesktopFolderSource:
@@ -429,14 +433,12 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
     final query = _parsedocQueryController.text;
     final highlightedTitle = record == null
         ? null
-        : Highlight(
-            const HighlightOptions(CSSClass: _exampleHighlightCssClass),
-          ).highlight(record.title, query);
+        : Highlight(const HighlightOptions(CSSClass: _exampleHighlightCssClass))
+              .highlight(record.title, query);
     final highlightedContent = record == null
         ? null
-        : Highlight(
-            const HighlightOptions(CSSClass: _exampleHighlightCssClass),
-          ).highlight(record.content, query);
+        : Highlight(const HighlightOptions(CSSClass: _exampleHighlightCssClass))
+              .highlight(record.content, query);
 
     final header = LayoutBuilder(
       builder: (context, constraints) {
@@ -807,9 +809,8 @@ class _CodeBlock extends StatelessWidget {
       ),
       child: SelectableText(
         text,
-        style: Theme.of(
-          context,
-        ).textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(fontFamily: 'monospace'),
       ),
     );
   }

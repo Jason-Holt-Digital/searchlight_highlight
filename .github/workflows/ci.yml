@@ -18,7 +18,7 @@ jobs:
           sdk: stable
       # example/ is a Flutter app; this job has only the Dart SDK.
       - run: dart pub get --no-example
-      - run: dart analyze lib test
+      - run: dart analyze --fatal-infos lib test
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: dart test
       # The package compiled to JavaScript, as on the web.

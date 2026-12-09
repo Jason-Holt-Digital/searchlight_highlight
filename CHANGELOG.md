@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-09
+
+### Changed
+
+- Requires Dart `^3.14.0` (was `^3.11.4`).
+- Every public API element has a doc comment, and the
+  `public_member_api_docs` lint keeps it that way.
+- The example app imports `package:material_ui` instead of the deprecated
+  `package:flutter/material.dart`.
+
+### Fixed
+
+- `WHOLE_WORD_MATCH` anchors every term at both word boundaries. Before, with
+  several terms only the first was anchored on the left and only the last on
+  the right, so `'fox the'` marked `fox` in `foxes` and `the` in
+  `breathe`.
+- `trim` adds no `...` to text without matches when nothing was cut.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added
