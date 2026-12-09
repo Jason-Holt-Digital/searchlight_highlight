@@ -18,6 +18,7 @@ void main() {
       'The <mark class="orama-highlight">quick</mark> brown '
       '<mark class="orama-highlight">fox</mark> jumps over the lazy dog',
     );
+    expect(result.positions.clear, throwsUnsupportedError);
   });
 
   test('merges overlapping ranges', () {

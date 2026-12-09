@@ -21,6 +21,8 @@ All notable changes to this project will be documented in this file.
   `Résumé`), and stop words dropped from a query with other words.
 - **Breaking:** `QUERY_MATCH` always folds case; `caseSensitive` applies
   only to the regex strategies.
+- `positions` is unmodifiable, so `trim` always works from the ranges the
+  last call found.
 - `trim` keeps the ranges already found, cut to the excerpt, instead of
   searching the excerpt again. A match cut at the excerpt's edge stays
   marked as far as it shows.

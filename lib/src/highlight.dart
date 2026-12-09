@@ -120,7 +120,7 @@ final class Highlight {
     highlightedParts.add(text.substring(lastEnd));
 
     _originalText = text;
-    _positions = positions;
+    _positions = List.unmodifiable(positions);
     _html = highlightedParts.join();
     return this;
   }
