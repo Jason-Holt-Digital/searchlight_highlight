@@ -117,7 +117,7 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
 
   ValidationMode _mode = ValidationMode.standalone;
   bool _caseSensitive = false;
-  String _strategy = highlightStrategy.PARTIAL_MATCH;
+  String _strategy = highlightStrategy.QUERY_MATCH;
 
   LoadedValidationSource? _source;
   List<SearchResultItem> _results = const [];
@@ -659,6 +659,7 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
       initialValue: _strategy,
       isExpanded: true,
       items: const [
+        DropdownMenuItem(value: 'queryMatch', child: Text('Query match')),
         DropdownMenuItem(value: 'partialMatch', child: Text('Partial match')),
         DropdownMenuItem(
           value: 'wholeWordMatch',

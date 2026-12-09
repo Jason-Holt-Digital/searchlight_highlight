@@ -1,3 +1,4 @@
+import 'package:searchlight/searchlight.dart';
 import 'package:searchlight_highlight_example/src/loaded_validation_source.dart';
 import 'package:searchlight_highlight_example/src/search_result_item.dart';
 
@@ -19,7 +20,7 @@ class SearchIndexService {
     }
 
     final result = source.db.search(
-      term: trimmed,
+      query: Query.parse(trimmed),
       properties: const ['type', 'content', 'path'],
       limit: source.records.length,
     );

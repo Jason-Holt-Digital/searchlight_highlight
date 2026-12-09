@@ -55,7 +55,10 @@ void main() {
         expect(records.first.pathLabel, 'spells/ember-lance.md');
         expect(records.first.title, 'Ember Lance');
 
-        final result = db.search(term: 'ember', properties: const ['content']);
+        final result = db.search(
+          query: Query.parse('ember'),
+          properties: const ['content'],
+        );
         expect(result.count, greaterThan(0));
       },
     );
@@ -81,7 +84,10 @@ void main() {
           '<h1>Ember Bolt</h1><p>Arc flash.</p>',
         );
 
-        final result = db.search(term: 'bolt', properties: const ['content']);
+        final result = db.search(
+          query: Query.parse('bolt'),
+          properties: const ['content'],
+        );
         expect(result.count, greaterThan(0));
       },
     );
