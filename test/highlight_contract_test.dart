@@ -56,7 +56,10 @@ void main() {
       const searchTerm = 'Fox';
 
       final highlighter = Highlight(
-        const HighlightOptions(caseSensitive: true),
+        HighlightOptions(
+          caseSensitive: true,
+          strategy: highlightStrategy.WHOLE_WORD_MATCH,
+        ),
       );
 
       expect(highlighter.highlight(text, searchTerm).HTML, equals(text));

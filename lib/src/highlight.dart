@@ -2,6 +2,8 @@
 
 import 'dart:math' as math;
 
+import 'package:searchlight/searchlight.dart';
+
 final class _HighlightStrategyValues {
   const _HighlightStrategyValues();
 
@@ -11,11 +13,11 @@ final class _HighlightStrategyValues {
 
   String get PARTIAL_MATCH_FULL_WORD => 'partialMatchFullWord';
 
-  /// Highlights the words a Searchlight `Query` matches: whole words, the
-  /// last word also as a prefix unless it is quoted, and quoted or hyphenated
-  /// words only where they appear together and in order. Words are split, and
-  /// case is folded, the way Searchlight's `Tokenizer` does it. Stemming,
-  /// diacritic folding, and stop words are not applied.
+  /// Highlights the words `Query.parse(searchTerm).ranges(text)` returns:
+  /// the words a Searchlight query matches, with the default tokenizer's
+  /// stemming, diacritic and case folding, and stop words. Each clause is
+  /// highlighted even when another clause has no match in the text.
+  /// [HighlightOptions.caseSensitive] does not apply.
   String get QUERY_MATCH => 'queryMatch';
 }
 
@@ -62,21 +64,36 @@ final class Highlight {
     : _options = options;
 
   final HighlightOptions _options;
+  List<(int, int)> _ranges = const [];
   List<Position> _positions = <Position>[];
   String _html = '';
-  String _searchTerm = '';
   String _originalText = '';
 
   Highlight highlight(String? text, String? searchTerm) {
-    _searchTerm = searchTerm ?? '';
-    _originalText = text ?? '';
+    final query = searchTerm ?? '';
+    final source = text ?? '';
+    return _render(
+      source,
+      query.isEmpty || source.isEmpty
+          ? const <(int, int)>[]
+          : _options.strategy == highlightStrategy.QUERY_MATCH
+          ? [
+              for (final r in Query.parse(query).ranges(source))
+                (r.start, r.end),
+            ]
+          : _regexRanges(source, query),
+    );
+  }
 
-    final ranges = _searchTerm.isEmpty || _originalText.isEmpty
-        ? const <(int, int)>[]
-        : _options.strategy == highlightStrategy.QUERY_MATCH
-        ? _queryRanges()
-        : _regexRanges();
+  /// Highlights [ranges] of [text], such as a Searchlight
+  /// `SearchHit.matches` entry. Each range's `end` is exclusive; ranges
+  /// may be unsorted and may overlap.
+  Highlight highlightRanges(String text, List<({int start, int end})> ranges) {
+    return _render(text, _merged([for (final r in ranges) (r.start, r.end)]));
+  }
 
+  Highlight _render(String text, List<(int, int)> ranges) {
+    _originalText = text;
     final positions = <Position>[];
     final highlightedParts = <String>[];
 
@@ -94,6 +111,7 @@ final class Highlight {
 
     highlightedParts.add(_originalText.substring(lastEnd));
 
+    _ranges = ranges;
     _positions = positions;
     _html = highlightedParts.join();
     return this;
@@ -112,22 +130,28 @@ final class Highlight {
     final firstMatch = _positions.first.start;
     final start = math.max(firstMatch - (trimLength ~/ 2), 0);
     final end = math.min(start + trimLength, _originalText.length);
+    final before = start == 0 || !ellipsis ? '' : '...';
     final trimmedContent =
-        '${start == 0 || !ellipsis ? '' : '...'}'
-        '${_originalText.substring(start, end)}'
+        '$before${_originalText.substring(start, end)}'
         '${end < _originalText.length && ellipsis ? '...' : ''}';
 
-    highlight(trimmedContent, _searchTerm);
-    return _html;
+    // The excerpt keeps the ranges already found, cut to the excerpt, so a
+    // word cut at its edge stays marked as far as it shows.
+    final shift = before.length - start;
+    return _render(trimmedContent, [
+      for (final (s, e) in _ranges)
+        if (s < end && e > start)
+          (math.max(s, start) + shift, math.min(e, end) + shift),
+    ])._html;
   }
 
   List<Position> get positions => _positions;
 
   String get HTML => _html;
 
-  List<(int, int)> _regexRanges() {
+  List<(int, int)> _regexRanges(String text, String searchTerm) {
     final normalizedSearchTerms = _escapeRegExp(
-      _options.caseSensitive ? _searchTerm : _searchTerm.toLowerCase(),
+      _options.caseSensitive ? searchTerm : searchTerm.toLowerCase(),
     ).trim().split(RegExp(r'\s+')).join('|');
 
     if (normalizedSearchTerms.isEmpty) {
@@ -135,9 +159,7 @@ final class Highlight {
     }
 
     return [
-      for (final match in _buildRegex(
-        normalizedSearchTerms,
-      ).allMatches(_originalText))
+      for (final match in _buildRegex(normalizedSearchTerms).allMatches(text))
         (match.start, match.end),
     ];
   }
@@ -168,141 +190,6 @@ final class Highlight {
       (match) => '\\${match[0]}',
     );
   }
-
-  // Mirrors searchlight 0.3.0's `Query.parse` clauses and the ranges its
-  // `SearchHit.matches` reports, without the tokenizer's stemming, diacritic
-  // folding, or stop words. Unlike `SearchHit.matches`, each clause is
-  // highlighted even when another clause has no match in the text, so a
-  // trimmed excerpt keeps the matches it still holds.
-  List<(int, int)> _queryRanges() {
-    final termsAt = <int, List<_Word>>{};
-    for (final word in _words(_originalText)) {
-      (termsAt[word.position] ??= []).add(word);
-    }
-
-    final ranges = <(int, int)>{};
-    for (final clause in _clauses(_searchTerm)) {
-      final first = clause.words.first.position;
-      final last = clause.words.length - 1;
-      for (final start in termsAt.keys) {
-        final found = <_Word>[];
-        var all = true;
-        for (final (i, word) in clause.words.indexed) {
-          final matches = (termsAt[start + word.position - first] ?? const [])
-              .where(
-                (candidate) => clause.prefix && i == last
-                    ? candidate.term.startsWith(word.term)
-                    : candidate.term == word.term,
-              );
-          if (matches.isEmpty) {
-            all = false;
-            break;
-          }
-          found.addAll(matches);
-        }
-        if (all) ranges.addAll([for (final w in found) (w.start, w.end)]);
-      }
-    }
-    return _merged(ranges.toList());
-  }
-
-  List<({List<_Word> words, bool prefix})> _clauses(String input) {
-    final words = _words(input);
-    final groups = <({List<_Word> words, bool quoted})>[];
-    for (final segment in _segments(input)) {
-      final inSegment = words.where(
-        (w) => w.start >= segment.start && w.end <= segment.end,
-      );
-      if (segment.quoted) {
-        groups.add((
-          words: [...inSegment.where((w) => !w.joined)],
-          quoted: true,
-        ));
-        continue;
-      }
-      // A joined word comes just before its parts and spans all of them.
-      var hyphenatedEnd = -1;
-      for (final word in inSegment) {
-        if (word.joined) {
-          hyphenatedEnd = word.end;
-          groups.add((words: [], quoted: false));
-        } else if (word.end <= hyphenatedEnd) {
-          groups.last.words.add(word);
-        } else {
-          groups.add((words: [word], quoted: false));
-        }
-      }
-    }
-    groups.removeWhere((group) => group.words.isEmpty);
-    return [
-      for (final (i, group) in groups.indexed)
-        (words: group.words, prefix: i == groups.length - 1 && !group.quoted),
-    ];
-  }
-
-  // Searchlight's `Tokenizer.analyze` word split: a hyphenated word yields
-  // its parts plus the joined word, which shares the first part's position.
-  List<_Word> _words(String text) {
-    String fold(String word) =>
-        _options.caseSensitive ? word : word.toLowerCase();
-    final words = <_Word>[];
-    var position = 0;
-    for (final match in _wordPattern.allMatches(text)) {
-      final word = match[0]!;
-      if (!word.contains(_hyphen)) {
-        words.add((
-          term: fold(word),
-          start: match.start,
-          end: match.end,
-          position: position++,
-          joined: false,
-        ));
-        continue;
-      }
-      words.add((
-        term: fold(word.replaceAll(_hyphen, '')),
-        start: match.start,
-        end: match.end,
-        position: position,
-        joined: true,
-      ));
-      var partStart = match.start;
-      for (final part in word.split(_hyphen)) {
-        words.add((
-          term: fold(part),
-          start: partStart,
-          end: partStart + part.length,
-          position: position++,
-          joined: false,
-        ));
-        partStart += part.length + 1;
-      }
-    }
-    return words;
-  }
-}
-
-typedef _Word = ({String term, int start, int end, int position, bool joined});
-
-final _wordPattern = RegExp(
-  r'[\p{L}\p{N}][\p{L}\p{M}\p{N}]*'
-  r'(?:(?<=\p{L})[\-\u2010\u2011](?=\p{L})[\p{L}\p{M}\p{N}]+)*',
-  unicode: true,
-);
-final _hyphen = RegExp('[\\-\u2010\u2011]');
-final _quote = RegExp('["\u201c\u201d]');
-
-List<({int start, int end, bool quoted})> _segments(String input) {
-  final segments = <({int start, int end, bool quoted})>[];
-  var quoted = false;
-  var start = 0;
-  for (final match in _quote.allMatches(input)) {
-    segments.add((start: start, end: match.start, quoted: quoted));
-    quoted = !quoted;
-    start = match.end;
-  }
-  segments.add((start: start, end: input.length, quoted: quoted));
-  return segments;
 }
 
 // Sorted, with overlapping ranges merged; ranges that only touch stay apart.

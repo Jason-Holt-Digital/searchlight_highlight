@@ -11,6 +11,9 @@ const _texts = [
   'Roll a d12+1 for STR/DEX checks',
   'Qui is quiet like a fox',
   'A brown fo and a brown fox',
+  'He kept running',
+  'Send your Résumé',
+  'A bag of holding',
 ];
 
 const _queries = [
@@ -31,10 +34,15 @@ const _queries = [
   'd12+',
   'str/dex',
   'the',
+  '"runs"',
+  'resume',
+  'bag of',
 ];
 
 void main() {
+  // Query.parse reads the query with this tokenizer by default.
   final db = Searchlight.create(
+    tokenizer: Tokenizer(stemming: true, useDefaultStopWords: true),
     schema: Schema({'content': const TypedField(SchemaType.string)}),
   );
   for (final (i, text) in _texts.indexed) {
@@ -56,10 +64,15 @@ void main() {
           }
           continue;
         }
+        final ranges = hit.matches['content']!;
         expect(positions, [
-          for (final r in hit.matches['content']!)
-            Position(start: r.start, end: r.end - 1),
+          for (final r in ranges) Position(start: r.start, end: r.end - 1),
         ], reason: text);
+        expect(
+          Highlight().highlightRanges(text, ranges).HTML,
+          Highlight().highlight(text, query).HTML,
+          reason: text,
+        );
       }
     });
   }
