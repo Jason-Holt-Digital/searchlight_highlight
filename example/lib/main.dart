@@ -144,7 +144,6 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
     _parsedocQueryController
       ..removeListener(_runParsedocSearch)
       ..dispose();
-    _source?.dispose();
     super.dispose();
   }
 
@@ -178,9 +177,7 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
       _selectedRecord = null;
     });
 
-    final previous = _source;
     _source = null;
-    await previous?.dispose();
 
     try {
       final loadResult = await widget.folderSourceLoader.load(rootPath);
@@ -195,10 +192,7 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
         discoveredCount: loadResult.discoveredSupportedFiles,
         issues: loadResult.issues,
       );
-      if (!mounted) {
-        await nextSource.dispose();
-        return;
-      }
+      if (!mounted) return;
 
       setState(() {
         _source = nextSource;
@@ -690,12 +684,17 @@ class _HighlightValidationScreenState extends State<HighlightValidationScreen> {
       key: const ValueKey('case-sensitive-toggle'),
       contentPadding: EdgeInsets.zero,
       title: const Text('Case sensitive'),
+      subtitle: const Text('Query match always folds case'),
       value: _caseSensitive,
-      onChanged: (value) {
-        setState(() {
-          _caseSensitive = value;
-        });
-      },
+      // Query match reads words with searchlight's Tokenizer, which folds
+      // case, so the option applies only to the regex strategies.
+      onChanged: _strategy == highlightStrategy.QUERY_MATCH
+          ? null
+          : (value) {
+              setState(() {
+                _caseSensitive = value;
+              });
+            },
     );
   }
 

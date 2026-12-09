@@ -50,14 +50,26 @@ void main() {
     expect(highlighted('STR/DEX', 'str/dex'), ['STR', 'DEX']);
   });
 
-  test('folds case unless caseSensitive is set', () {
+  test('folds case, and caseSensitive does not apply', () {
     expect(highlighted('Dark Shadow', 'dark'), ['Dark']);
     final sensitive = Highlight(
       const HighlightOptions(caseSensitive: true),
     ).highlight('Dark Shadow', 'dark');
-    expect(sensitive.positions, isEmpty);
+    expect(sensitive.positions, const [Position(start: 0, end: 3)]);
   });
 
+  test('marks stemmed words', () {
+    expect(highlighted('He was running late', '"runs"'), ['running']);
+    expect(highlighted('Fire ignites dry brush', 'igniting'), ['ignites']);
+  });
+
+  test('folds diacritics', () {
+    expect(highlighted('Send your Résumé', 'resume'), ['Résumé']);
+  });
+
+  test('drops stop words from a query with other words', () {
+    expect(highlighted('A bag of holding', 'bag of'), ['bag']);
+  });
   test('highlights each matching word even when another word is missing', () {
     expect(highlighted('The dark keep', 'dark tower'), ['dark']);
   });

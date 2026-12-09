@@ -41,6 +41,12 @@ void main() {
         ),
       );
 
+      // The toggle applies only to the regex strategies.
+      await tester.tap(find.byKey(const ValueKey('standalone-strategy')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Partial match').last);
+      await tester.pumpAndSettle();
+
       await tester.enterText(
         find.byKey(const ValueKey('standalone-query')),
         'ALICE',

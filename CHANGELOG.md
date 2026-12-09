@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
+### Added
+
+- `Highlight.highlightRanges(text, ranges)` marks given ranges, such as a
+  `searchlight` `SearchHit.matches` entry (`end` exclusive), and builds the
+  same `positions`, `HTML` and `trim` output as `highlight`.
+
+### Changed
+
+- **Breaking:** `searchlight_highlight` depends on `searchlight` `^0.4.0`.
+  `QUERY_MATCH` highlights `Query.parse(searchTerm).ranges(text)`, so it
+  marks what search matches with the default tokenizer, including stemmed
+  words (`"runs"` marks `running`), diacritic-folded words (`resume` marks
+  `Résumé`), and stop words dropped from a query with other words.
+- **Breaking:** `QUERY_MATCH` always folds case; `caseSensitive` applies
+  only to the regex strategies.
+- `positions` is unmodifiable, so `trim` always works from the ranges the
+  last call found.
+- `trim` keeps the ranges already found, cut to the excerpt, instead of
+  searching the excerpt again. A match cut at the excerpt's edge stays
+  marked as far as it shows.
 ## [0.3.0] - 2026-12-09
 
 ### Added
